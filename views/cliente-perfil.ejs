@@ -1,0 +1,24 @@
+<%- include('partials/cabecalho', { titulo: 'Meu cadastro' }) %>
+<h1>Meu cadastro de cliente</h1>
+<% if (erro) { %><p class="erro"><%= erro %></p><% } %>
+<form action="/clientes/meu-cadastro" method="post">
+    <label>Nome<input name="nome" value="<%= cliente.nome %>" required></label>
+    <label>E-mail<input type="email" name="email" value="<%= cliente.email %>" required></label>
+    <label>CPF<input name="cpf" value="<%= cliente.cpf || '' %>" required></label>
+    <label>RG<input name="rg" value="<%= cliente.rg || '' %>" required></label>
+    <label>Profissão<input name="profissao" value="<%= cliente.profissao || '' %>" required></label>
+    <label>Endereço<input name="endereco" value="<%= cliente.endereco || '' %>" required></label>
+    <h2>Empregadores e rendimentos</h2>
+    <% for (let i = 0; i < 3; i++) { const vinculo = cliente.vinculos[i] || {}; %>
+        <div class="grupo">
+            <label>Empregador<input name="empregador" value="<%= vinculo.empregador || '' %>"></label>
+            <label>Rendimento mensal<input type="number" name="rendimento" min="0" step="0.01" value="<%= vinculo.rendimento ?? '' %>"></label>
+        </div>
+    <% } %>
+    <label>Nova senha, se quiser trocar<input type="password" name="novaSenha" minlength="8"></label>
+    <button type="submit">Salvar</button>
+</form>
+<form action="/clientes/excluir" method="post" onsubmit="return confirm('Excluir seu cadastro?')">
+    <button type="submit">Excluir cadastro</button>
+</form>
+<%- include('partials/rodape') %>

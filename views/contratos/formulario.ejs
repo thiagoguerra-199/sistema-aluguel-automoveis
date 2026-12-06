@@ -1,0 +1,26 @@
+<%- include('../partials/cabecalho', { titulo: contrato ? 'Editar contrato' : 'Novo contrato' }) %>
+<h1><%= contrato ? 'Editar contrato de crédito' : 'Novo contrato de crédito' %></h1>
+<% if (erro) { %><p class="erro"><%= erro %></p><% } %>
+<% if (!contrato && !pedidos.length) { %>
+    <p>Não há pedidos aprovados sem contrato.</p>
+<% } else { %>
+    <form action="<%= contrato ? '/contratos/' + contrato._id + '/editar' : '/contratos' %>" method="post">
+        <% if (!contrato) { %>
+            <label>Pedido aprovado
+                <select name="pedido" required>
+                    <option value="">Selecione</option>
+                    <% pedidos.forEach(pedido => { %>
+                        <option value="<%= pedido._id %>"><%= pedido.cliente.nome %> - <%= pedido.automovel.marca %> <%= pedido.automovel.modelo %></option>
+                    <% }) %>
+                </select>
+            </label>
+        <% } %>
+        <label>Valor financiado<input type="number" name="valor" min="0.01" step="0.01" value="<%= contrato ? contrato.valor : '' %>" required></label>
+        <label>Prazo em meses<input type="number" name="prazo" min="1" step="1" value="<%= contrato ? contrato.prazo : '' %>" required></label>
+        <% if (contrato) { %>
+            <label>Situação<select name="situacao"><option <%= contrato.situacao === 'Ativo' ? 'selected' : '' %>>Ativo</option><option <%= contrato.situacao === 'Quitado' ? 'selected' : '' %>>Quitado</option><option <%= contrato.situacao === 'Cancelado' ? 'selected' : '' %>>Cancelado</option></select></label>
+        <% } %>
+        <button type="submit">Salvar</button>
+    </form>
+<% } %>
+<%- include('../partials/rodape') %>

@@ -1,0 +1,15 @@
+<%- include('../partials/cabecalho', { titulo: 'Meu cadastro de agente' }) %>
+<h1>Meu cadastro de agente</h1>
+<% if (erro) { %><p class="erro"><%= erro %></p><% } %>
+<form action="/agentes/meu-cadastro" method="post">
+    <label>Nome<input name="nome" value="<%= agente.nome %>" required></label>
+    <label>E-mail<input type="email" name="email" value="<%= agente.email %>" required></label>
+    <label>CNPJ<input name="cnpj" value="<%= agente.cnpj %>" required></label>
+    <label>Endereço<input name="endereco" value="<%= agente.endereco %>" required></label>
+    <label>Nova senha, se quiser trocar<input type="password" name="novaSenha" minlength="8"></label>
+    <button type="submit">Salvar</button>
+</form>
+<form action="/agentes/excluir" method="post" onsubmit="return confirm('Excluir sua conta de agente?')">
+    <button type="submit">Excluir cadastro</button>
+</form>
+<%- include('../partials/rodape') %>

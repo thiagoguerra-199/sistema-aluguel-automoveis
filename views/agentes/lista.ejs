@@ -1,0 +1,12 @@
+<%- include('../partials/cabecalho', { titulo: 'Agentes' }) %>
+<h1>Agentes cadastrados</h1>
+<p><a href="/agentes/meu-cadastro">Editar meu cadastro</a></p>
+<table>
+    <thead><tr><th>Nome</th><th>Tipo</th><th>CNPJ</th><th>E-mail</th><th>Endereço</th></tr></thead>
+    <tbody>
+        <% agentes.forEach(agente => { %>
+            <tr><td><%= agente.nome %></td><td><%= agente.tipoAgente %></td><td><%= agente.cnpj %></td><td><%= agente.email %></td><td><%= agente.endereco %></td></tr>
+        <% }) %>
+    </tbody>
+</table>
+<%- include('../partials/rodape') %>

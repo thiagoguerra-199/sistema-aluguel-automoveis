@@ -1,0 +1,45 @@
+<%- include('partials/cabecalho', { titulo: 'Criar conta' }) %>
+<h1>Criar conta</h1>
+<% if (erro) { %><p class="erro"><%= erro %></p><% } %>
+<form action="/cadastro" method="post">
+    <label>Perfil
+        <select name="perfil" id="perfil">
+            <option value="cliente">Cliente</option>
+            <option value="agente">Agente</option>
+        </select>
+    </label>
+    <label>Nome<input name="nome" required></label>
+    <label>E-mail<input type="email" name="email" required></label>
+    <label>Senha<input type="password" name="senha" minlength="8" required></label>
+    <div class="cliente">
+        <label>CPF<input name="cpf"></label>
+        <label>RG<input name="rg"></label>
+        <label>Profissão<input name="profissao"></label>
+    </div>
+    <div class="agente" hidden>
+        <label>CNPJ<input name="cnpj"></label>
+        <label>Tipo
+            <select name="tipoAgente"><option value="empresa">Empresa</option><option value="banco">Banco</option></select>
+        </label>
+    </div>
+    <label>Endereço<input name="endereco" required></label>
+    <button type="submit">Salvar cadastro</button>
+</form>
+<p class="aviso">Para a demonstração acadêmica, o cadastro de agente está aberto.</p>
+<script>
+    const perfil = document.getElementById('perfil');
+    const cliente = document.querySelector('.cliente');
+    const agente = document.querySelector('.agente');
+    const camposCliente = cliente.querySelectorAll('input');
+    const camposAgente = agente.querySelectorAll('select, input');
+    function mostrarCampos() {
+        const eCliente = perfil.value === 'cliente';
+        cliente.hidden = !eCliente;
+        agente.hidden = eCliente;
+        camposCliente.forEach(campo => campo.required = eCliente);
+        camposAgente.forEach(campo => campo.required = !eCliente);
+    }
+    perfil.addEventListener('change', mostrarCampos);
+    mostrarCampos();
+</script>
+<%- include('partials/rodape') %>

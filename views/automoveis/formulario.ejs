@@ -1,0 +1,29 @@
+<%- include('../partials/cabecalho', { titulo: automovel ? 'Editar automóvel' : 'Novo automóvel' }) %>
+<h1><%= automovel ? 'Editar automóvel' : 'Cadastrar automóvel' %></h1>
+<% if (erro) { %><p class="erro"><%= erro %></p><% } %>
+<form action="<%= automovel && automovel._id ? '/automoveis/' + automovel._id + '/editar' : '/automoveis' %>" method="post">
+    <label>Marca<input name="marca" value="<%= automovel ? automovel.marca : '' %>" required></label>
+    <label>Modelo<input name="modelo" value="<%= automovel ? automovel.modelo : '' %>" required></label>
+    <label>Ano<input type="number" name="ano" min="1900" value="<%= automovel ? automovel.ano : '' %>" required></label>
+    <label>Placa<input name="placa" value="<%= automovel ? automovel.placa : '' %>" required></label>
+    <label>Matrícula ou identificador<input name="matricula" value="<%= automovel ? automovel.matricula : '' %>" required></label>
+    <label>Tipo do proprietário
+        <select name="proprietarioTipo" required>
+            <option value="cliente" <%= automovel && automovel.proprietarioTipo === 'cliente' ? 'selected' : '' %>>Cliente</option>
+            <option value="empresa" <%= automovel && automovel.proprietarioTipo === 'empresa' ? 'selected' : '' %>>Empresa</option>
+            <option value="banco" <%= automovel && automovel.proprietarioTipo === 'banco' ? 'selected' : '' %>>Banco</option>
+        </select>
+    </label>
+    <label>Proprietário
+        <select name="proprietario" required>
+            <option value="">Selecione</option>
+            <% proprietarios.forEach(p => { const tipo = p.perfil === 'cliente' ? 'cliente' : p.tipoAgente; %>
+                <% if (!automovel || tipo === automovel.proprietarioTipo) { %>
+                    <option value="<%= p._id %>" <%= automovel && automovel.proprietario.toString() === p._id.toString() ? 'selected' : '' %>><%= p.nome %></option>
+                <% } %>
+            <% }) %>
+        </select>
+    </label>
+    <button type="submit">Salvar automóvel</button>
+</form>
+<%- include('../partials/rodape') %>

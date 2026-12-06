@@ -1,0 +1,23 @@
+<%- include('../partials/cabecalho', { titulo: 'Detalhes do pedido' }) %>
+<h1>Detalhes do pedido</h1>
+<p><strong>Automóvel:</strong> <%= pedido.automovel.marca %> <%= pedido.automovel.modelo %></p>
+<p><strong>Período:</strong> <%= pedido.inicio.toLocaleDateString('pt-BR') %> a <%= pedido.fim.toLocaleDateString('pt-BR') %></p>
+<p><strong>Criado em:</strong> <%= pedido.dataCriacao.toLocaleDateString('pt-BR') %></p>
+<p><strong>Status:</strong> <%= pedido.status %></p>
+<% if (usuario.perfil === 'agente') { %><p><strong>Cliente:</strong> <%= pedido.cliente.nome %></p><% } %>
+<% if (pedido.avaliacao && pedido.avaliacao.agente) { %>
+    <h2>Avaliação</h2>
+    <p><strong>Parecer:</strong> <%= pedido.avaliacao.parecer %></p>
+    <p><strong>Agente:</strong> <%= pedido.avaliacao.agente.nome %></p>
+    <p><strong>Data:</strong> <%= pedido.avaliacao.data.toLocaleDateString('pt-BR') %></p>
+    <p><strong>Justificativa:</strong> <%= pedido.avaliacao.justificativa %></p>
+<% } %>
+<% if (contrato) { %>
+    <h2>Contrato de crédito</h2>
+    <p>Banco: <%= contrato.banco.nome %></p>
+    <p>Valor: R$ <%= contrato.valor.toFixed(2) %></p>
+    <p>Prazo: <%= contrato.prazo %> meses</p>
+    <p>Situação: <%= contrato.situacao %></p>
+<% } %>
+<p><a href="/pedidos">Voltar</a></p>
+<%- include('../partials/rodape') %>

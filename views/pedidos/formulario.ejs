@@ -1,0 +1,22 @@
+<%- include('../partials/cabecalho', { titulo: pedido ? 'Editar pedido' : 'Novo pedido' }) %>
+<h1><%= pedido ? 'Editar pedido' : 'Criar pedido de aluguel' %></h1>
+<% if (erro) { %><p class="erro"><%= erro %></p><% } %>
+<% if (!automoveis.length) { %>
+    <p>Não há automóveis cadastrados. Um agente precisa cadastrar um automóvel primeiro.</p>
+<% } else { %>
+    <form action="<%= pedido && pedido._id ? '/pedidos/' + pedido._id + '/editar' : '/pedidos' %>" method="post">
+        <label>Automóvel
+            <select name="automovel" required>
+                <option value="">Selecione</option>
+                <% automoveis.forEach(auto => { %>
+                    <option value="<%= auto._id %>" <%= pedido && pedido.automovel && pedido.automovel.toString() === auto._id.toString() ? 'selected' : '' %>><%= auto.marca %> <%= auto.modelo %> - <%= auto.ano %></option>
+                <% }) %>
+            </select>
+        </label>
+        <label>Início<input type="date" name="inicio" value="<%= pedido && pedido.inicio ? new Date(pedido.inicio).toISOString().slice(0, 10) : '' %>" required></label>
+        <label>Fim<input type="date" name="fim" value="<%= pedido && pedido.fim ? new Date(pedido.fim).toISOString().slice(0, 10) : '' %>" required></label>
+        <button type="submit"><%= pedido ? 'Salvar alterações' : 'Enviar pedido' %></button>
+    </form>
+<% } %>
+<%- include('../partials/rodape') %>
+

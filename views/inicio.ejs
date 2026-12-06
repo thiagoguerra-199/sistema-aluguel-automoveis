@@ -1,0 +1,11 @@
+<%- include('partials/cabecalho', { titulo: 'Início' }) %>
+<h1>Sistema de aluguel de automóveis</h1>
+<p>Faça pedidos de aluguel e acompanhe a análise.</p>
+<% if (!usuario) { %>
+    <p><a class="botao" href="/cadastro">Criar conta</a> <a class="botao" href="/login">Entrar</a></p>
+<% } else if (usuario.perfil === 'cliente') { %>
+    <p><a class="botao" href="/automoveis">Ver automóveis</a> <a class="botao" href="/pedidos/novo">Criar pedido</a></p>
+<% } else { %>
+    <p><a class="botao" href="/pedidos">Consultar pedidos</a> <a class="botao" href="/automoveis">Consultar automóveis</a></p>
+<% } %>
+<%- include('partials/rodape') %>

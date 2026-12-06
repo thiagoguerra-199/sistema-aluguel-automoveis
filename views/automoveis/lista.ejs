@@ -1,0 +1,16 @@
+<%- include('../partials/cabecalho', { titulo: 'Automóveis' }) %>
+<h1>Automóveis</h1>
+<% if (usuario.perfil === 'agente') { %><p><a href="/automoveis/novo">Cadastrar automóvel</a></p><% } %>
+<table>
+    <thead><tr><th>Marca e modelo</th><th>Ano</th><th>Placa</th><th>Matrícula</th><th>Proprietário</th><% if (usuario.perfil === 'agente') { %><th>Ações</th><% } %></tr></thead>
+    <tbody>
+        <% automoveis.forEach(automovel => { %>
+            <tr>
+                <td><%= automovel.marca %> <%= automovel.modelo %></td><td><%= automovel.ano %></td><td><%= automovel.placa %></td><td><%= automovel.matricula %></td><td><%= automovel.proprietario ? automovel.proprietario.nome : '' %> (<%= automovel.proprietarioTipo %>)</td>
+                <% if (usuario.perfil === 'agente') { %><td><a href="/automoveis/<%= automovel._id %>/editar">Editar</a><form action="/automoveis/<%= automovel._id %>/excluir" method="post" onsubmit="return confirm('Excluir este automóvel?')"><button type="submit">Excluir</button></form></td><% } %>
+            </tr>
+        <% }) %>
+    </tbody>
+</table>
+<% if (!automoveis.length) { %><p>Nenhum automóvel cadastrado.</p><% } %>
+<%- include('../partials/rodape') %>

@@ -1,0 +1,20 @@
+<%- include('../partials/cabecalho', { titulo: 'Contratos de crédito' }) %>
+<h1>Contratos de crédito</h1>
+<p><a href="/contratos/novo">Novo contrato</a></p>
+<table>
+    <thead><tr><th>Pedido</th><th>Cliente</th><th>Valor</th><th>Prazo</th><th>Situação</th><th>Ações</th></tr></thead>
+    <tbody>
+        <% contratos.forEach(contrato => { %>
+            <tr>
+                <td><%= contrato.pedido._id.toString().slice(-6) %></td>
+                <td><%= contrato.pedido.cliente.nome %></td>
+                <td>R$ <%= contrato.valor.toFixed(2) %></td>
+                <td><%= contrato.prazo %> meses</td>
+                <td><%= contrato.situacao %></td>
+                <td><a href="/contratos/<%= contrato._id %>/editar">Editar</a><form action="/contratos/<%= contrato._id %>/excluir" method="post"><button type="submit">Excluir</button></form></td>
+            </tr>
+        <% }) %>
+    </tbody>
+</table>
+<% if (!contratos.length) { %><p>Nenhum contrato cadastrado.</p><% } %>
+<%- include('../partials/rodape') %>

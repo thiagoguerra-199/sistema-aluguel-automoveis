@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= titulo %> - Aluguel de Automóveis</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+    <a class="marca" href="/">Aluguel de Automóveis</a>
+    <nav>
+        <% if (usuario) { %>
+            <a href="/automoveis">Automóveis</a>
+            <a href="/pedidos">Pedidos</a>
+            <% if (usuario.perfil === 'cliente') { %>
+                <a href="/clientes/meu-cadastro">Meu cadastro</a>
+            <% } else { %>
+                <a href="/automoveis/novo">Cadastrar automóvel</a>
+                <a href="/agentes">Agentes</a>
+                <a href="/agentes/meu-cadastro">Meu cadastro</a>
+                <% if (usuario.tipoAgente === 'banco') { %><a href="/contratos">Contratos de crédito</a><% } %>
+            <% } %>
+            <form action="/logout" method="post"><button type="submit">Sair</button></form>
+        <% } else { %>
+            <a href="/login">Entrar</a>
+            <a href="/cadastro">Criar conta</a>
+        <% } %>
+    </nav>
+</header>
+<main>
+    <% if (mensagem) { %><p class="mensagem"><%= mensagem %></p><% } %>

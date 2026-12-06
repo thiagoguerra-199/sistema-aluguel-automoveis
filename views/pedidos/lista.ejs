@@ -1,0 +1,37 @@
+<%- include('../partials/cabecalho', { titulo: 'Pedidos' }) %>
+<h1>Pedidos de aluguel</h1>
+<% if (usuario.perfil === 'cliente') { %><p><a href="/pedidos/novo">Criar pedido</a></p><% } %>
+<table>
+    <thead><tr><% if (usuario.perfil === 'agente') { %><th>Cliente</th><% } %><th>Automóvel</th><th>Período</th><th>Status</th><th>Ações</th></tr></thead>
+    <tbody>
+        <% pedidos.forEach(pedido => { %>
+            <tr>
+                <% if (usuario.perfil === 'agente') { %><td><%= pedido.cliente ? pedido.cliente.nome : '' %></td><% } %>
+                <td><%= pedido.automovel ? pedido.automovel.marca + ' ' + pedido.automovel.modelo : '' %></td>
+                <td><%= pedido.inicio.toLocaleDateString('pt-BR') %> a <%= pedido.fim.toLocaleDateString('pt-BR') %></td>
+                <td><%= pedido.status %></td>
+                <td>
+                    <a href="/pedidos/<%= pedido._id %>">Detalhes</a>
+                    <% if (usuario.perfil === 'cliente' && ['Em análise', 'Reprovado'].includes(pedido.status)) { %>
+                        <a href="/pedidos/<%= pedido._id %>/editar">Editar</a>
+                    <% } %>
+                    <% if (usuario.perfil === 'cliente' && !['Cancelado', 'Contrato em execução'].includes(pedido.status)) { %>
+                        <form action="/pedidos/<%= pedido._id %>/cancelar" method="post"><button type="submit">Cancelar</button></form>
+                    <% } %>
+                    <% if (usuario.perfil === 'agente' && pedido.status === 'Em análise') { %>
+                        <form action="/pedidos/<%= pedido._id %>/avaliar" method="post">
+                            <select name="parecer"><option value="aprovado">Aprovar</option><option value="reprovado">Reprovar</option></select>
+                            <input name="justificativa" placeholder="Justificativa" required>
+                            <button type="submit">Avaliar</button>
+                        </form>
+                    <% } %>
+                    <% if (usuario.perfil === 'agente' && pedido.status === 'Aprovado') { %>
+                        <form action="/pedidos/<%= pedido._id %>/executar" method="post"><button type="submit">Colocar em execução</button></form>
+                    <% } %>
+                </td>
+            </tr>
+        <% }) %>
+    </tbody>
+</table>
+<% if (!pedidos.length) { %><p>Nenhum pedido cadastrado.</p><% } %>
+<%- include('../partials/rodape') %>
