@@ -1,0 +1,16 @@
+@startuml
+skinparam componentStyle rectangle
+actor "Cliente / Agente" as Pessoa
+component "Navegador" as Browser
+component "Servidor Node.js\nExpress + sessão" as App
+component "Views EJS" as Views
+component "Controllers" as Controllers
+component "Models Mongoose" as Models
+database MongoDB
+Pessoa --> Browser
+Browser --> App : HTTP GET/POST
+App --> Views : renderizar HTML
+App --> Controllers : rotas
+Controllers --> Models : regras e consultas
+Models --> MongoDB : documentos
+@enduml

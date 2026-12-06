@@ -1,0 +1,59 @@
+@startuml
+hide methods
+skinparam classAttributeIconSize 0
+class Usuario {
+    perfil: cliente | agente
+    nome: String
+    email: String
+    senha: String (hash)
+    cpf: String?
+    rg: String?
+    endereco: String
+    profissao: String?
+    cnpj: String?
+    tipoAgente: empresa | banco?
+}
+class Vinculo {
+    empregador: String
+    rendimento: Number
+}
+class Automovel {
+    marca: String
+    modelo: String
+    ano: Number
+    placa: String
+    matricula: String
+    proprietarioTipo: String
+    proprietario: ObjectId
+}
+class Pedido {
+    inicio: Date
+    fim: Date
+    dataCriacao: Date
+    status: String
+}
+class Avaliacao {
+    agente: ObjectId
+    data: Date
+    parecer: String
+    justificativa: String
+}
+class ContratoCredito {
+    pedido: ObjectId
+    banco: ObjectId
+    valor: Number
+    prazo: Number
+    situacao: String
+}
+Usuario "1" *-- "0..3" Vinculo
+Usuario "1" -- "0..*" Pedido : cliente
+Automovel "1" -- "0..*" Pedido
+Pedido "1" *-- "0..1" Avaliacao
+Usuario "1" -- "0..*" Avaliacao : agente
+Pedido "1" -- "0..1" ContratoCredito
+Usuario "1" -- "0..*" ContratoCredito : banco
+Usuario "1" -- "0..*" Automovel : proprietário
+note bottom
+Visão revisada para representar os schemas Mongoose e o primeiro incremento MVC.
+end note
+@enduml

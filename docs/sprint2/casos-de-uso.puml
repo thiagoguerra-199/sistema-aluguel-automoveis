@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+actor Visitante
+actor Cliente
+actor Agente
+actor Banco
+Banco --|> Agente
+rectangle "Aluguel de Automóveis — Sprint 2" {
+    usecase "Criar conta / entrar" as A
+    usecase "Manter cadastro próprio" as B
+    usecase "Cadastrar cliente" as C
+    usecase "Consultar automóveis" as D
+    usecase "Criar e acompanhar pedido" as E
+    usecase "Editar ou cancelar pedido" as F
+    usecase "Manter automóveis" as G
+    usecase "Consultar e avaliar pedidos" as H
+    usecase "Confirmar execução" as I
+    usecase "Manter contrato de crédito" as J
+}
+Visitante --> A
+Cliente --> B
+Cliente --> C
+Cliente --> D
+Cliente --> E
+Cliente --> F
+Agente --> B
+Agente --> G
+Agente --> H
+Agente --> I
+Banco --> J
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+package "Aplicação Express" {
+    package routes
+    package middleware
+    package controllers
+    package models
+    package "views EJS" as views
+    package public
+}
+database MongoDB
+routes --> middleware : sessão e perfil
+routes --> controllers : encaminha requisição
+controllers --> models : consulta e grava
+controllers --> views : renderiza resposta
+models --> MongoDB
+public ..> views : estilo CSS
+@enduml
