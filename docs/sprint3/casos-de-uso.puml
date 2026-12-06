@@ -1,0 +1,37 @@
+@startuml
+left to right direction
+actor Visitante
+actor Cliente
+actor Agente
+actor Banco
+Banco --|> Agente
+rectangle Aluguel de Automóveis {
+    usecase "Criar conta e fazer login" as A
+    usecase "Manter próprio cadastro" as B
+    usecase "Consultar automóveis" as C
+    usecase "Criar pedido" as D
+    usecase "Consultar pedidos próprios" as E
+    usecase "Editar pedido elegível" as F
+    usecase "Cancelar pedido elegível" as G
+    usecase "Manter automóveis" as H
+    usecase "Consultar pedidos" as I
+    usecase "Avaliar pedido pendente" as J
+    usecase "Confirmar execução" as K
+    usecase "Consultar agentes" as L
+    usecase "Manter contrato de crédito" as M
+}
+Visitante --> A
+Cliente --> B
+Cliente --> C
+Cliente --> D
+Cliente --> E
+Cliente --> F
+Cliente --> G
+Agente --> B
+Agente --> H
+Agente --> I
+Agente --> J
+Agente --> K
+Agente --> L
+Banco --> M
+@enduml

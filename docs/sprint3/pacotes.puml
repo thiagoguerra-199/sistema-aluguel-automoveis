@@ -1,0 +1,17 @@
+@startuml
+package Aluguel de Automóveis {
+    package routes
+    package middleware
+    package controllers
+    package models
+    package "views EJS" as views
+    package public
+}
+database MongoDB
+routes --> middleware
+routes --> controllers
+controllers --> models
+controllers --> views : render
+models --> MongoDB
+public ..> views : CSS
+@enduml
