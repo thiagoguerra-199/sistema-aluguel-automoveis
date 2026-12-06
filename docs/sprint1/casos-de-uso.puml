@@ -1,0 +1,37 @@
+@startuml
+left to right direction
+actor Visitante
+actor Cliente
+actor Agente
+actor Banco
+Banco --|> Agente
+rectangle "Aluguel de Automóveis - modelo inicial" {
+    usecase "Cadastrar-se" as UC1
+    usecase "Entrar no sistema" as UC2
+    usecase "Manter cadastro" as UC3
+    usecase "Consultar automóveis" as UC4
+    usecase "Criar pedido" as UC5
+    usecase "Acompanhar pedidos" as UC6
+    usecase "Editar pedido" as UC7
+    usecase "Cancelar pedido" as UC8
+    usecase "Manter automóveis" as UC9
+    usecase "Consultar pedidos pendentes" as UC10
+    usecase "Avaliar pedido" as UC11
+    usecase "Confirmar execução" as UC12
+    usecase "Manter contrato de crédito" as UC13
+}
+Visitante --> UC1
+Visitante --> UC2
+Cliente --> UC3
+Cliente --> UC4
+Cliente --> UC5
+Cliente --> UC6
+Cliente --> UC7
+Cliente --> UC8
+Agente --> UC3
+Agente --> UC9
+Agente --> UC10
+Agente --> UC11
+Agente --> UC12
+Banco --> UC13
+@enduml

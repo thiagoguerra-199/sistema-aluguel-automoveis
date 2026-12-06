@@ -1,0 +1,59 @@
+@startuml
+hide methods
+skinparam classAttributeIconSize 0
+class Usuario {
+    id: ObjectId
+    perfil: Perfil
+    nome: String
+    email: String
+    senhaHash: String
+    cpf: String
+    rg: String
+    endereco: String
+    profissao: String
+    cnpj: String
+    tipoAgente: TipoAgente
+}
+class Vinculo {
+    empregador: String
+    rendimento: Number
+}
+class Automovel {
+    id: ObjectId
+    marca: String
+    modelo: String
+    ano: Number
+    placa: String
+    matricula: String
+    proprietarioTipo: String
+}
+class Pedido {
+    id: ObjectId
+    inicio: Date
+    fim: Date
+    dataCriacao: Date
+    status: StatusPedido
+}
+class Avaliacao {
+    data: Date
+    parecer: Parecer
+    justificativa: String
+}
+class ContratoCredito {
+    id: ObjectId
+    valor: Number
+    prazo: Number
+    situacao: String
+}
+Usuario "1" *-- "0..3" Vinculo
+Usuario "1" -- "0..*" Pedido : cliente
+Automovel "1" -- "0..*" Pedido
+Usuario "1" -- "0..*" Avaliacao : agente
+Pedido "1" *-- "0..1" Avaliacao
+Pedido "1" -- "0..1" ContratoCredito
+Usuario "1" -- "0..*" ContratoCredito : banco
+Usuario "1" -- "0..*" Automovel : proprietário
+note bottom
+Modelo conceitual inicial. Campos e relacionamentos seriam detalhados antes da implementação MVC.
+end note
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+package "Aplicação Web" {
+    package Views
+    package Controllers
+    package Models
+    package Rotas
+    package Middlewares
+}
+database MongoDB
+Views --> Rotas : formulários e links
+Rotas --> Middlewares : sessão e perfil
+Rotas --> Controllers : direciona ações
+Controllers --> Models : consulta e altera
+Models --> MongoDB : persistência
+Controllers --> Views : dados para renderização
+@enduml
