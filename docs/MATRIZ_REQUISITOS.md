@@ -14,7 +14,7 @@
 | R10 | Contrato vinculado a pedido e banco | 3 | controllers/contratos.js e models/ContratoCredito.js | Criar como banco e negar acesso à empresa | Implementado no código |
 | R11 | UML e histórias de usuário | 1 a 3 | docs/sprint1, docs/sprint2, docs/sprint3 | Abrir fontes PlantUML e conferir diagramas finais | Arquivos entregues; atualizar durante as sprints |
 | R12 | README no template do professor | 3 | README.md | Conferir seções do template oficial | Preenchido para este sistema |
-| R13 | Repositório GitHub | Todas | Repositório remoto | Abrir o endereço e conferir os arquivos e commits | Criado em https://github.com/thiagoguerra-199/sistema-aluguel-automoveis; publicação do código em andamento |
+| R13 | Repositório GitHub | Todas | Repositório remoto | Abrir o endereço e conferir os arquivos e commits | Publicado e conferido em https://github.com/thiagoguerra-199/sistema-aluguel-automoveis; cinco commits por etapa |
 
 ## Decisões
 

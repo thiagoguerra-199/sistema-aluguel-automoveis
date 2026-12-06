@@ -60,7 +60,7 @@
 - [x] Fluxo de reprovação e edição verificado; o pedido voltou para "Em análise".
 - [ ] Executar todos os casos de `docs/TESTES.md` no computador da apresentação.
 - [ ] Conferir visualmente os diagramas PlantUML.
-- [ ] Conferir os cinco commits publicados: Modelagem, Revisão, Implementação, Atualização e Finalização.
-- [ ] Gerar o ZIP final depois de atualizar e conferir os documentos.
+- [x] Conferir os cinco commits publicados: Modelagem, Revisão, Implementação, Atualização e Finalização.
+- [x] Gerar o ZIP final depois de atualizar e conferir os documentos.
 
 As caixas de funcionalidade indicam implementação no código. As caixas de execução são marcadas somente após a demonstração do fluxo correspondente.
